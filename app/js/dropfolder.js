@@ -1,5 +1,5 @@
 // PC (Chrome / Edge): save straight into the Dropbox folder the desktop app syncs
-// (e.g. C:\Users\you\Dropbox). You pick the folder once; Music Scribe remembers it.
+// (e.g. C:\Users\you\Dropbox). You pick the folder once; Music Scribe Studio remembers it.
 // Uses the browser's File System Access API, which phones don't have (they use dropbox.js).
 
 const DB = 'music-scribe';
@@ -49,7 +49,7 @@ export async function ensureFolder({ pickNew = false } = {}) {
   }
   let p = await folder.queryPermission({ mode: 'readwrite' });
   if (p !== 'granted') p = await folder.requestPermission({ mode: 'readwrite' });
-  if (p !== 'granted') throw new Error('Music Scribe needs your OK to save into that folder.');
+  if (p !== 'granted') throw new Error('Music Scribe Studio needs your OK to save into that folder.');
   return folder;
 }
 

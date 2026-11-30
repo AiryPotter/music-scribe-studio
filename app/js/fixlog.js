@@ -145,7 +145,7 @@ export function summary() {
 export function exportLog() {
   const d = load();
   const out = {
-    format: 'music-scribe-fixlog', version: 1, app: 'Music Scribe', savedAt: day(),
+    format: 'music-scribe-fixlog', version: 1, app: 'Music Scribe Studio', savedAt: day(),
     note: 'Corrections made to Mozart\'s transcriptions. No audio, no titles.',
     summary: summary(),
     takes: d.takes,

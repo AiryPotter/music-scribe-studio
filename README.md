@@ -1,4 +1,4 @@
-# Music Scribe 🎼
+# Music Scribe Studio 🎼
 
 Play your acoustic guitar; little Mozart writes it down as notation and tab.
 
@@ -59,15 +59,15 @@ Tap **Export** (next to Clear) → **Seal & send**:
 - **Share…** opens the phone's share sheet: Instagram, TikTok, WhatsApp, Messages, Files, the Dropbox app…
 - **Download** saves the file
 - **Dropbox**
-  - **PC (Chrome/Edge):** saves straight into your synced Dropbox folder (e.g. `C:\Users\you\Dropbox\Music Scribe`). Pick the folder once, allow editing, and the Dropbox desktop app syncs it. It never overwrites a file; it adds "(2)" instead. "Dropbox folder · change" switches folders.
-  - **Phones:** uploads into *Dropbox › Apps › Music Scribe* (Music Scribe can only see that one folder). Needs a one-time app key; see below.
+  - **PC (Chrome/Edge):** saves straight into your synced Dropbox folder (e.g. `C:\Users\you\Dropbox\Music Scribe Studio`). Pick the folder once, allow editing, and the Dropbox desktop app syncs it. It never overwrites a file; it adds "(2)" instead. "Dropbox folder · change" switches folders.
+  - **Phones:** uploads into *Dropbox › Apps › Music Scribe Studio* (Music Scribe Studio can only see that one folder). Needs a one-time app key; see below.
 - **Open a saved project…** brings a .musicscribe.json back in to keep editing
 - PDF, images, text, MIDI and MusicXML are made on the device and work offline; Guitar Pro downloads its writer (alphaTab) the first time
 
 ### One-time Dropbox setup
-1. Go to https://www.dropbox.com/developers/apps → **Create app** → **Scoped access** → **App folder** → name it (e.g. *Music Scribe AiryPotter*).
+1. Go to https://www.dropbox.com/developers/apps → **Create app** → **Scoped access** → **App folder** → name it (e.g. *Music Scribe Studio AiryPotter*).
 2. **Permissions** tab: tick **files.content.write** → **Submit**.
-3. **Settings** tab → **OAuth 2 / Redirect URIs**: add `https://airypotter.github.io/music-scribe/dropbox.html` and `http://localhost:5173/dropbox.html`. Set **Allow public clients (Implicit Grant & PKCE)** to **Allow**.
+3. **Settings** tab → **OAuth 2 / Redirect URIs**: add `https://airypotter.github.io/music-scribe-studio/dropbox.html` and `http://localhost:5173/dropbox.html`. Set **Allow public clients (Implicit Grant & PKCE)** to **Allow**.
 4. Copy the **App key** (not the secret) into `DROPBOX_APP_KEY` in `app/js/dropbox.js`.
 
 ## Limits and safety
@@ -81,7 +81,7 @@ Tap **Export** (next to Clear) → **Seal & send**:
 A test bench of 8 guitar-like songs (`app/dev/bench.js`) measures how well Mozart writes things out. Tuning on 2026-11-17 raised notes found right from **75% to 82%** and exactly-right notes/chords from **45% to 55%**, and the 3/4 waltz is now read correctly. Full before/after table, how to run the bench, and known weak spots: `ACCURACY.md`.
 
 ## Simple or Detailed (the Detail picker)
-Music Scribe is for catching ideas while you practise, so the default is **Simple**: a clean page you can read back.
+Music Scribe Studio is for catching ideas while you practise, so the default is **Simple**: a clean page you can read back.
 - Notes snap to 8th notes; each note lasts until the next one, so **no rests are added**. Put rests where you want them yourself (tap a note → **Make rest**, or pick a shorter **Length**).
 - A long pause doesn't fill bars with rests: the next phrase just starts on the next bar.
 - A string still ringing from the note before, and the faint overtones above a note, aren't written as extra notes. Only a real strum (three or more strings sounding loud together) becomes a chord.
@@ -119,12 +119,12 @@ Write a melody, then add up to **3 more guitar parts** (backup, harmony, bass li
 Mozart now writes the take out **while you play**: about once a second the newest audio goes (in memory only) to the background transcriber, which works through it in ~4-second slices, each with a second of overlap either side so the joins come out exactly like one long pass. After Cease only the last few seconds are left. A 30-second take is ready in about **3 seconds instead of ~14**, and the wait stays about that long however long you play. If anything goes wrong mid-way, it quietly falls back to one long pass. Still nothing is kept: the audio is dropped as soon as the notes are written.
 
 ## The Guide, and the wide-screen layout
-- **The Guide** explains how to use Music Scribe: quick start, **setting up your room for recording** (quiet, soft furnishings, mic 30–60 cm from where the neck meets the body, keep the device still, check the level, wired headphones, play cleanly, Do Not Disturb), fixing the manuscript (with the keyboard keys), layers and quartet tips, and tuning and capo.
+- **The Guide** explains how to use Music Scribe Studio: quick start, **setting up your room for recording** (quiet, soft furnishings, mic 30–60 cm from where the neck meets the body, keep the device still, check the level, wired headphones, play cleanly, Do Not Disturb), fixing the manuscript (with the keyboard keys), layers and quartet tips, and tuning and capo.
 - **First visit:** a five-step walkthrough points at Tune, Begin, the manuscript, the header buttons and the Guide. "Show me around again" in the Guide replays it.
 - **On a PC screen 1440 px or wider**, the sides are used: the **Guide** is pinned on the left; on the right are **Layers & mix** (every layer's name, mute and volume), the **note editor** (docked here instead of sliding up over the page), and **Thy Library**, always open. Narrower screens and phones keep the one-column layout, with a **Guide** button in the header.
 
 ## Report a bug
-Tap **🐞 Bug** (top of the page, or "Report a bug" in the Guide). Write what went wrong and what you were doing, add screenshots (from Photos/files, pasted with Ctrl+V, or on a PC **Capture the screen**), and choose whether to include a picture of the manuscript and the app/device details (app version, browser, screen size, the take, layers, settings and any recent errors). **Save PDF** writes everything into one file, *Music Scribe bug report <date time>.pdf*; **Share…** sends it from a phone. Nothing leaves your device unless you share it, and what you've typed is kept as a draft until you tap **New report**.
+Tap **🐞 Bug** (top of the page, or "Report a bug" in the Guide). Write what went wrong and what you were doing, add screenshots (from Photos/files, pasted with Ctrl+V, or on a PC **Capture the screen**), and choose whether to include a picture of the manuscript and the app/device details (app version, browser, screen size, the take, layers, settings and any recent errors). **Save PDF** writes everything into one file, *Music Scribe Studio bug report <date time>.pdf*; **Share…** sends it from a phone. Nothing leaves your device unless you share it, and what you've typed is kept as a draft until you tap **New report**.
 
 ## Jam: loop the melody and play along
 **🔁 Jam along with this** (above the manuscript) loops the bars you selected by number (or the **whole manuscript** if none are) while you play freely; nothing is written. Tap **● Record** and writing starts the next time the loop comes round, without the loop stopping. Keep going as long as you like: **each time round is written separately**. Then **Hear** each one with the melody and **Keep** the best as a new layer (Undo takes it away). Rounds you don't keep are dropped when you jam again, move the loop or close the app. Only notes are kept, never audio. Headphones work best.
@@ -156,7 +156,7 @@ The drop-down beside **Metronome** (under Begin, and in the Practice row) choose
 Drums heard by the mic: **while recording they're thinned to the high end** unless **Headphones** is ticked. In the bench (guitar plus a simulated speaker), at ordinary level, takes with the thinned beats had 5-20 wrong notes (the click: 15; full rock, metal and train drums: 53-103). Very loud thinned drums still cost some notes; full drums through speakers cost far more. Drums are never written into the manuscript or exports.
 
 ## Recording with the click
-If the metronome plays through speakers, the mic hears it too. Music Scribe now knows exactly when every beat was, so:
+If the metronome plays through speakers, the mic hears it too. Music Scribe Studio now knows exactly when every beat was, so:
 - the live preview ignores the instant of each tick;
 - when Mozart writes out the take, a string that's still ringing isn't written again just because a tick sounded (it must clearly get louder to count as a new pluck);
 - any short note that keeps appearing on the beats at the same pitch (a speaker's thump, a rattling desk) is removed, while real notes on the beat stay.
@@ -176,7 +176,7 @@ Changing any of these while music plays carries on from the same note. Metronome
 The **Fixes** button (manuscript header) shows what you've corrected: wrong extra notes, missed notes, wrong pitch (with how far off), wrong length, notes written as two or joined, wrong tempo (halved/doubled) or time signature, string choice and chord names. Every fix in the note editor is counted automatically; Undo takes it back out; ▲▲ on one note counts as one fix. **Save log** makes a small .json file (counts and note numbers only: no audio, no song titles) you can share for re-tuning; **Clear log** has an Undo. Kept in this browser on this device.
 
 ## Privacy: no audio is kept
-The only thing Music Scribe keeps is the written music. The recording lives in memory just long enough for Mozart to write out the notes, then it is discarded. It is never saved, exported, uploaded, or included in project files. There is no audio export.
+The only thing Music Scribe Studio keeps is the written music. The recording lives in memory just long enough for Mozart to write out the notes, then it is discarded. It is never saved, exported, uploaded, or included in project files. There is no audio export.
 
 ## UI improvements (see UI-PLAN.md)
 - **Phase 1 ✅** **Play** button (▶ in the manuscript header, or Space on PC): plays the written notes with the plucked-guitar sound, a gold cursor follows along, starts from the selected note, Pause resumes where it stopped. On phones, Tuning and Capo fold into one **Guitar** button.
@@ -185,25 +185,25 @@ The only thing Music Scribe keeps is the written music. The recording lives in m
 
 ## Run it on the PC
 ```
-python "Music Scribe/app/serve.py"
+python "Music Scribe Studio/app/serve.py"
 ```
 Then open http://localhost:5173. Add `?demo` to the URL (http://localhost:5173/?demo) for built-in demo tones if you don't have a guitar handy.
 
 ## Use it on the Pixel
-**Live at: https://airypotter.github.io/music-scribe/**
+**Live at: https://airypotter.github.io/music-scribe-studio/**
 
 1. Open the link in Chrome on the Pixel.
 2. Tap ⋮ → **Add to Home screen** (or **Install app**).
-3. Open Music Scribe from the home screen, tap **Begin**, and allow the microphone.
+3. Open Music Scribe Studio from the home screen, tap **Begin**, and allow the microphone.
 
 Every push to `main` redeploys automatically (GitHub Actions → Pages).
 
-## Use it on the iPhone: Music Scribe iOS
-**Live at: https://airypotter.github.io/music-scribe/ios/**
+## Use it on the iPhone: Music Scribe Studio iOS
+**Live at: https://airypotter.github.io/music-scribe-studio/ios/**
 
 1. Open the link in **Safari** on the iPhone.
 2. Tap **Share** (on newer iPhones it's inside Safari's **⋯** menu) → **Add to Home Screen**. Keep **Open as Web App** on, then tap **Add**.
-3. Open **Music Scribe iOS** from the home screen, tap **Begin**, and allow the microphone.
+3. Open **Music Scribe Studio iOS** from the home screen, tap **Begin**, and allow the microphone.
 
 It's the same app and code as the Android/PC version (no separate codebase to keep in step), with its own name, icon entry and iPhone tweaks:
 - Notes you hear while editing still play with the **silent switch on**

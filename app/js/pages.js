@@ -161,7 +161,7 @@ function writePdf(pages, meta) {
   const infoN = 3 + n * 3;
   const d = new Date();
   const stamp = `D:${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}${String(d.getSeconds()).padStart(2, '0')}`;
-  obj(infoN, () => push(`<< /Title ${pdfString(meta.title || 'Music Scribe')}${meta.author ? ` /Author ${pdfString(meta.author)}` : ''} /Creator (Music Scribe) /Producer (Music Scribe) /CreationDate (${stamp}) >>`));
+  obj(infoN, () => push(`<< /Title ${pdfString(meta.title || 'Music Scribe Studio')}${meta.author ? ` /Author ${pdfString(meta.author)}` : ''} /Creator (Music Scribe Studio) /Producer (Music Scribe Studio) /CreationDate (${stamp}) >>`));
   const xref = pos;
   push(`xref\n0 ${infoN + 1}\n0000000000 65535 f \n`);
   for (let i = 1; i <= infoN; i++) push(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
@@ -232,7 +232,7 @@ export async function toPDF(song, model, opts, onProgress = () => {}) {
       g.font = `italic ${9.5 * k}px ${BODY}`;
       g.textBaseline = 'alphabetic';
       g.textAlign = 'left';
-      g.fillText('Written down with Music Scribe', margin * k, H - margin * 0.75 * k);
+      g.fillText('Written down with Music Scribe Studio', margin * k, H - margin * 0.75 * k);
       g.textAlign = 'right';
       g.fillText(`${song.title ? `${song.title} · ` : ''}page ${i + 1} of ${ranges.length}`, W - margin * k, H - margin * 0.75 * k, contentW * k * 0.6);
       pages.push({ img: await canvasToPdfImage(canvas), wPt: P.w, hPt: P.h });
@@ -305,7 +305,7 @@ export async function toImage(song, model, opts) {
     }
     g.fillStyle = look.title;
     g.font = `${social ? 34 : 26}px ${DISPLAY}`;
-    g.fillText('❦ Music Scribe', W / 2, H - pad * 0.55);
+    g.fillText('❦ Music Scribe Studio', W / 2, H - pad * 0.55);
     const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
     canvas.width = canvas.height = 0;
     if (!blob) throw new Error('Couldn’t make the image (the phone may be low on memory).');

@@ -99,7 +99,7 @@ export function createExportSheet(ctx) {
     el.dropbox.querySelector('span').textContent = linked ? 'Save to Dropbox' : 'Dropbox';
     el.dropbox.title = pc
       ? (linked ? `Saves into your “${folderName()}” folder; the Dropbox desktop app syncs it` : 'Pick your Dropbox folder once (e.g. C:\\Users\\you\\Dropbox)')
-      : 'Save straight into Dropbox › Apps › Music Scribe';
+      : 'Save straight into Dropbox › Apps › Music Scribe Studio';
     el.dbOff.hidden = pc || !dropboxConnected();
     el.dbFolder.hidden = !pc || !folderName();
     el.dbFolder.textContent = `Dropbox folder: ${folderName()} · change`;
@@ -191,7 +191,7 @@ export function createExportSheet(ctx) {
     const file = await makeFile();
     say(`Saving to Dropbox… (${sizeText(file.size)})`, 'busy');
     const path = await uploadToDropbox(file.name, file);
-    say(`Saved to Dropbox › Apps › Music Scribe${path}`, 'ok');
+    say(`Saved to Dropbox › Apps › Music Scribe Studio${path}`, 'ok');
     ctx.onDone('dropbox');
     refresh();
   }

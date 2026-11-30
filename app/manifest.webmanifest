@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Music Scribe",
-  "short_name": "Music Scribe",
-  "description": "Play your guitar; Music Scribe writes it down as notation and tab.",
+  "name": "Music Scribe Studio",
+  "short_name": "Music Scribe Studio",
+  "description": "Play your guitar; Music Scribe Studio writes it down as notation and tab.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

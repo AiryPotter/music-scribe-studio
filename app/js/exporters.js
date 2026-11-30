@@ -72,7 +72,7 @@ export function toMusicXML(song) {
   L.push(`<work><work-title>${xmlEsc(song.title || 'Untitled')}</work-title></work>`);
   L.push('<identification>');
   if (song.composer) L.push(`<creator type="composer">${xmlEsc(song.composer)}</creator>`);
-  L.push(`<encoding><software>Music Scribe</software><encoding-date>${date}</encoding-date></encoding>`);
+  L.push(`<encoding><software>Music Scribe Studio</software><encoding-date>${date}</encoding-date></encoding>`);
   L.push('</identification>');
   // one part per layer (a quartet opens as four guitar parts), or one part for a single layer
   const parts = song.parts?.length ? song.parts : [{ name: 'Guitar', measures: song.measures, sound: song.sound }];
@@ -157,7 +157,7 @@ export function toMIDI(song) {
   const parts = song.parts?.length ? song.parts : [{ name: song.title || 'Guitar', events: song.events, sound: song.sound }];
   const usPerBeat = Math.round(60000000 / song.bpm);
   const meta = (title) => {
-    const name = enc.encode((title || 'Music Scribe').slice(0, 100));
+    const name = enc.encode((title || 'Music Scribe Studio').slice(0, 100));
     return [
       0, 0xff, 0x03, ...vlq(name.length), ...name,
       0, 0xff, 0x51, 0x03, (usPerBeat >> 16) & 0xff, (usPerBeat >> 8) & 0xff, usPerBeat & 0xff,
@@ -253,7 +253,7 @@ export function toTextTab(song, { lineWidth = 78 } = {}) {
     out.push('');
   }
   });
-  out.push('Written down with Music Scribe');
+  out.push('Written down with Music Scribe Studio');
   return new Blob([out.join('\n')], { type: 'text/plain;charset=utf-8' });
 }
 
@@ -272,8 +272,8 @@ function cleanKey(k) {
 }
 export function validateProject(data) {
   const damaged = () => new Error('That project is damaged, so it wasn’t opened.');
-  if (data?.format !== PROJECT_FORMAT || !Array.isArray(data.take?.score?.events)) throw new Error('That file isn’t a Music Scribe project.');
-  if (data.version > 1) throw new Error('That project was saved by a newer Music Scribe. Reload the app to update it.');
+  if (data?.format !== PROJECT_FORMAT || !Array.isArray(data.take?.score?.events)) throw new Error('That file isn’t a Music Scribe Studio project.');
+  if (data.version > 1) throw new Error('That project was saved by a newer Music Scribe Studio. Reload the app to update it.');
   const int = Number.isInteger;
   const t = data.take.score.tempo || {};
   const bpm = Number(t.bpm), meter = Number(t.meter);
@@ -344,6 +344,6 @@ export function validateProject(data) {
 /** Read a project file → the saved object (throws a friendly error if it isn't one). */
 export async function readProject(file) {
   let data;
-  try { data = JSON.parse(await file.text()); } catch { throw new Error('That file isn’t a Music Scribe project.'); }
+  try { data = JSON.parse(await file.text()); } catch { throw new Error('That file isn’t a Music Scribe Studio project.'); }
   return validateProject(data);
 }

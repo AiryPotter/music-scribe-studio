@@ -1,4 +1,4 @@
-"""Tiny local dev server for Music Scribe.
+"""Tiny local dev server for Music Scribe Studio.
 
 Usage:  python serve.py [port]
 Serves this folder at http://localhost:<port> (default 5173) with correct
@@ -11,7 +11,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
-import make_ios  # noqa: E402  (builds the "Music Scribe iOS" page from index.html)
+import make_ios  # noqa: E402  (builds the "Music Scribe Studio iOS" page from index.html)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -45,7 +45,7 @@ def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
     handler = functools.partial(Handler, directory=ROOT)
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"Music Scribe running at http://localhost:{port}", flush=True)
+        print(f"Music Scribe Studio running at http://localhost:{port}", flush=True)
         httpd.serve_forever()
 
 

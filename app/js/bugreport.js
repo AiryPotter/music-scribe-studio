@@ -126,7 +126,7 @@ export function createBugReporter(ctx) {
       }
       void words;
     };
-    line('Music Scribe · bug report', 'bold 44px Georgia, serif', '#7a1f2b', 8);
+    line('Music Scribe Studio · bug report', 'bold 44px Georgia, serif', '#7a1f2b', 8);
     line(when, 'italic 24px Georgia, serif', '#6a4f35', 26);
     line('What went wrong', 'bold 30px Georgia, serif', '#7a1f2b', 8);
     line(el.what.value.trim() || '(nothing written)', '26px Georgia, serif', '#2b1d14', 8);
@@ -163,8 +163,8 @@ export function createBugReporter(ctx) {
       pg.drawImage(img, (W - w) / 2, M, w, h);
       pg.strokeRect((W - w) / 2, M, w, h);
     }
-    const blob = await pagesToPdf(pages, { wPt: paper.w, hPt: paper.h, title: `Music Scribe bug report ${when}` });
-    const file = new File([blob], `Music Scribe bug report ${when}.pdf`, { type: 'application/pdf' });
+    const blob = await pagesToPdf(pages, { wPt: paper.w, hPt: paper.h, title: `Music Scribe Studio bug report ${when}` });
+    const file = new File([blob], `Music Scribe Studio bug report ${when}.pdf`, { type: 'application/pdf' });
     cache = { key, file };
     return file;
   }

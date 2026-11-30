@@ -1,4 +1,4 @@
-// Save to Dropbox: sign in once (OAuth 2 with PKCE, no password ever touches Music Scribe),
+// Save to Dropbox: sign in once (OAuth 2 with PKCE, no password ever touches Music Scribe Studio),
 // then files upload straight into Dropbox › Apps › <app name>. The app can only see that folder.
 //
 // Setup: put the Dropbox app's "App key" (public, not a secret) in DROPBOX_APP_KEY below.
@@ -66,7 +66,7 @@ export function openSignInWindow() {
  * in popup mode the returned promise only resolves once signed in.
  */
 export async function beginConnect({ mode = 'popup', win = null } = {}) {
-  if (!dropboxReady()) throw new Error('Dropbox isn’t set up in this copy of Music Scribe yet.');
+  if (!dropboxReady()) throw new Error('Dropbox isn’t set up in this copy of Music Scribe Studio yet.');
   const verifier = randomVerifier();
   const state = randomVerifier().slice(0, 16);
   const params = new URLSearchParams({

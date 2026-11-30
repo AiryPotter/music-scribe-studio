@@ -1,5 +1,5 @@
-// Music Scribe service worker: keeps the app working offline once loaded.
-const CACHE = 'music-scribe-m4-v43';
+// Music Scribe Studio service worker: keeps the app working offline once loaded.
+const CACHE = 'music-scribe-m4-v44';
 const SHELL = [
   './vendor/vexflow.js',
   './ios/',

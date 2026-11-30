@@ -1,8 +1,8 @@
 {
   "id": "ios/",
-  "name": "Music Scribe iOS",
-  "short_name": "Music Scribe iOS",
-  "description": "Play your guitar; Music Scribe writes it down as notation and tab. The iPhone edition.",
+  "name": "Music Scribe Studio iOS",
+  "short_name": "Music Scribe Studio iOS",
+  "description": "Play your guitar; Music Scribe Studio writes it down as notation and tab. The iPhone edition.",
   "start_url": "ios/",
   "scope": "./",
   "display": "standalone",

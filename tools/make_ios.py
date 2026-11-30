@@ -1,7 +1,7 @@
-"""Build the "Music Scribe iOS" edition page: app/ios/index.html.
+"""Build the "Music Scribe Studio iOS" edition page: app/ios/index.html.
 
 It is the same app as app/index.html (same code, same files), with its own
-name and home-screen manifest so it installs on an iPhone as "Music Scribe iOS".
+name and home-screen manifest so it installs on an iPhone as "Music Scribe Studio iOS".
 The page is generated, never edited by hand: GitHub Actions runs this before
 every deploy, and app/serve.py runs it whenever /ios/ is requested locally.
 
@@ -15,7 +15,7 @@ APP = os.path.join(os.path.dirname(HERE), "app")
 SRC = os.path.join(APP, "index.html")
 OUT = os.path.join(APP, "ios", "index.html")
 
-NAME = "Music Scribe iOS"
+NAME = "Music Scribe Studio iOS"
 
 # (find, replace) pairs; every one must match exactly once
 CHANGES = [
@@ -24,12 +24,12 @@ CHANGES = [
      '<meta charset="utf-8">\n'
      '  <!-- GENERATED from ../index.html by tools/make_ios.py: edit index.html, not this file -->\n'
      '  <base href="../">'),
-    ("<title>Music Scribe</title>", f"<title>{NAME}</title>"),
-    ('<meta name="apple-mobile-web-app-title" content="Music Scribe">',
+    ("<title>Music Scribe Studio</title>", f"<title>{NAME}</title>"),
+    ('<meta name="apple-mobile-web-app-title" content="Music Scribe Studio">',
      f'<meta name="apple-mobile-web-app-title" content="{NAME}">'),
     ('<link rel="manifest" href="manifest.webmanifest">',
      '<link rel="manifest" href="manifest-ios.webmanifest">'),
-    ('<span id="editionName">Music Scribe</span>', f'<span id="editionName">{NAME}</span>'),
+    ('<span id="editionName">Music Scribe Studio</span>', f'<span id="editionName">{NAME}</span>'),
 ]
 
 

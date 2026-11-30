@@ -2011,7 +2011,7 @@ const bugs = createBugReporter({
     const t = take?.score ? take : null;
     const L = t?.layers;
     return [
-      ['App', `${document.documentElement.dataset.edition === 'ios' ? 'Music Scribe iOS' : 'Music Scribe'} ${appVersion}`],
+      ['App', `${document.documentElement.dataset.edition === 'ios' ? 'Music Scribe Studio iOS' : 'Music Scribe Studio'} ${appVersion}`],
       ['When', new Date().toString().replace(/ \(.*\)$/, '')],
       ['Browser', navigator.userAgent],
       ['Screen', `${screen.width}×${screen.height}, window ${innerWidth}×${innerHeight}, zoom ${Math.round((Number(document.documentElement.style.zoom) || 1) * 100)}%${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ', home-screen app' : ''}`],
@@ -2034,7 +2034,7 @@ $('guideBug').addEventListener('click', () => bugs.open());
 
 // ---------- first visit: a short walkthrough ----------
 const TOUR = [
-  [() => $('tuneBtn'), 'Welcome to Music Scribe! Start by tuning: tap <b>Tune</b> and play one string at a time.'],
+  [() => $('tuneBtn'), 'Welcome to Music Scribe Studio! Start by tuning: tap <b>Tune</b> and play one string at a time.'],
   [() => ui.record, 'Tap <b>Begin</b> and play. Tap <b>Cease</b> when you’re done: Mozart writes it out in a few seconds.'],
   [() => document.querySelector('.score-card'), '<b>Thy Manuscript.</b> Tap any note to hear it and fix it. <b>▶</b> plays it back, <b>Export</b> makes a PDF, image, MusicXML or MIDI.'],
   [() => document.querySelector('.score-card .head-actions'), 'Once you have a take, <b>+ Layer</b> adds a backup part while the first one plays, and <b>Takes</b> keeps everything you’ve written.'],
@@ -2800,7 +2800,7 @@ function buildSong(which = 'one') {
     project: {
       format: PROJECT_FORMAT,
       version: 1,
-      app: 'Music Scribe',
+      app: 'Music Scribe Studio',
       id: t.id || undefined, // lets the library recognise this take if the file is opened again
       savedAt: new Date().toISOString(),
       title: t.title || '',
@@ -3313,11 +3313,11 @@ function showInstallBanner() {
   if (!IS_IOS || IS_STANDALONE || store.get(key, '0') === '1') return;
   const text = $('installText');
   if (IOS_EDITION) {
-    text.innerHTML = '<strong>Install Music Scribe iOS:</strong> tap <b>Share</b> '
+    text.innerHTML = '<strong>Install Music Scribe Studio iOS:</strong> tap <b>Share</b> '
       + '<span class="share-glyph" aria-hidden="true">⬆︎</span> (on newer iPhones it’s in Safari’s <b>⋯</b> menu), '
       + 'then <b>Add to Home Screen</b>, and keep <b>Open as Web App</b> on.';
   } else {
-    text.innerHTML = '<strong>On an iPhone?</strong> <a href="ios/">Open Music Scribe iOS</a>, '
+    text.innerHTML = '<strong>On an iPhone?</strong> <a href="ios/">Open Music Scribe Studio iOS</a>, '
       + 'the iPhone edition you can add to your Home Screen.';
   }
   banner.hidden = false;
