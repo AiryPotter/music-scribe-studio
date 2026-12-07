@@ -1279,3 +1279,14 @@ body.selecting .score-card .page { outline: 3px dashed var(--gold); outline-offs
 .layer-sound .ed-btn { white-space: nowrap; }
 .sd-item [data-fav][aria-pressed="false"] { opacity: .4; }
 .sd-item [data-fav][aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+/* ---------- the microphone is on ---------- */
+.mic-on { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 60; display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 6px 4px 12px; border-radius: 999px; background: #9e1b1b; color: #fff6e6; font-size: 15px; font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mic-on[hidden] { display: none; }
+.mic-dot { width: 10px; height: 10px; border-radius: 50%; background: #ffd9d0; animation: mic-pulse 1.4s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .mic-dot { animation: none; } }
+.mic-on button { font: inherit; font-size: 14px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #fff6e6; background: transparent; color: #fff6e6; cursor: pointer; }
+.mic-on button:hover, .mic-on button:focus-visible { background: #fff6e6; color: #9e1b1b; }
+@media (max-width: 480px) { .mic-on button { min-height: 44px; } }

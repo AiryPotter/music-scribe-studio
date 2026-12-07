@@ -3150,6 +3150,51 @@ refreshFixCount();
 
 // ---------- tuner (listens only: nothing is recorded or kept) ----------
 const tuner = { t: null, session: null, tuned: new Set(), heldSince: 0 };
+
+// ---------- the microphone is never left on unnoticed ----------
+// Whatever has it open (a take, Jam, the tuner): a red "Mic on" sign with the time and a Stop button,
+// "● Mic on" in the tab's title, a warning five minutes before the hour, and off at one hour.
+const MIC_LIMIT = Math.max(10, Number(new URLSearchParams(location.search).get('micLimit')) || 3600); // seconds (?micLimit= is for testing)
+const MIC_WARN = Math.min(300, MIC_LIMIT / 2); // warn this long before
+const baseTitle = document.title;
+let micSince = 0, micWarned = false, tunerClosedHidden = false;
+const micIsOn = () => !!(session || tuner.session);
+const clockText = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+function micOff(why) {
+  if (session && !busy) stop();
+  if (tuner.session) closeTuner();
+  if (why === 'limit') showToast('The microphone had been on for an hour, so Music Scribe Studio turned it off.');
+}
+function micTick() {
+  const sign = $('micOn');
+  if (!micIsOn()) {
+    micSince = 0; micWarned = false;
+    if (!sign.hidden) { sign.hidden = true; document.title = baseTitle; }
+    return;
+  }
+  micSince ||= Date.now(); // (Date, not a timer count: still right after the tab has been asleep)
+  const on = (Date.now() - micSince) / 1000;
+  sign.hidden = false;
+  $('micOnTime').textContent = clockText(on);
+  sign.title = `The microphone is on (${session ? 'recording' : 'tuner'}). It turns off by itself at ${MIC_LIMIT >= 3600 ? 'one hour' : clockText(MIC_LIMIT)}.`;
+  document.title = `● Mic on · ${baseTitle}`;
+  if (!micWarned && on >= MIC_LIMIT - MIC_WARN) {
+    micWarned = true;
+    showToast(`The microphone turns off in ${Math.round((MIC_LIMIT - on) / 60) || 1} minute${Math.round((MIC_LIMIT - on) / 60) > 1 ? 's' : ''} (one-hour limit).`);
+  }
+  if (on >= MIC_LIMIT) micOff('limit');
+}
+setInterval(micTick, 1000);
+$('micOnStop').addEventListener('click', () => { micOff('button'); micTick(); });
+// the tuner is no use in a tab nobody is looking at, so leaving the page turns it (and the mic) off
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && tuner.session) { closeTuner(); tunerClosedHidden = true; }
+  else if (document.visibilityState === 'visible') {
+    if (tunerClosedHidden) { tunerClosedHidden = false; showToast('The tuner closed when you left the page, so the microphone is off.'); }
+    micTick();
+  }
+});
+window.addEventListener('pagehide', () => { if (tuner.session) closeTuner(); });
 function tunerStrings() { return tuningStrings(); }
 function renderTunerStrings(active = null) {
   const strings = tunerStrings();

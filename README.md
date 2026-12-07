@@ -72,6 +72,7 @@ Tap **Export** (next to Clear) → **Seal & send**:
 
 ## Limits and safety
 - **Take length:** a take stops by itself at 10 minutes (a warning appears one minute before), because the take is held in memory while you play.
+- **Microphone:** never left on unnoticed. While anything has it open (a take, Jam, the tuner), a red **Mic on** sign at the top shows for how long, with **Stop**, and the tab's title starts with "● Mic on". It turns off by itself after **one hour**, with a warning five minutes before. The tuner turns off when you leave the page. (`?micLimit=60` sets a shorter limit, in seconds, for testing.)
 - **Offline:** the notation engine ships inside the app (`app/vendor/vexflow.js`, VexFlow 4.2.5, MIT licence), so the manuscript draws offline. The accurate pass needs one online use first to fetch Basic Pitch.
 - **Project files** are checked before opening; a damaged one is refused and nothing changes.
 - **Keyboard:** Tab to the manuscript, ←→ to move between notes, Enter to edit one; every note has a spoken label for screen readers.

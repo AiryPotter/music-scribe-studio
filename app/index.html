@@ -35,6 +35,10 @@
       <button id="zoomFit" type="button" class="fit" aria-pressed="false" title="Shrink to fit the whole app on screen">Fit</button>
     </div>
   </header>
+  <div id="micOn" class="mic-on" role="status" hidden>
+    <span class="mic-dot" aria-hidden="true"></span><span>Mic on · <span id="micOnTime">0:00</span></span>
+    <button id="micOnStop" type="button">Stop</button>
+  </div>
 
   <!-- iPhone: how to install (Safari has no install button of its own) -->
   <aside id="installBanner" class="install-banner" hidden>
@@ -390,6 +394,7 @@
           <li><b>Detail</b>: <i>Simple</i> for a clean, readable page; <i>Detailed</i> keeps every rest and 16th note.</li>
           <li><b>Practice</b>: slow it down, loop it, add a metronome to the playback.</li>
           <li><b>30 sounds:</b> choose one in <b>Sounds like</b>, or press <b>🔎</b> to search, hear each one and star your favorites (they go to the top).</li>
+          <li><b>The microphone is never left on unnoticed:</b> while it's on, a red <b>Mic on</b> sign shows how long, with a <b>Stop</b> button, and the tab's title says so too. It turns off by itself after one hour (a warning comes five minutes before). A take stops at 10 minutes, and the tuner closes when you leave the page.</li>
           <li><b>Drum beats:</b> choose one beside <b>Metronome</b>. It plays while you record (after a one-bar count-in), in playback, loops and Jam, at your tempo and time signature. <b>Fills</b> and <b>Drums</b> volume are beside it. While recording, the drums are thinned out so speakers don't add wrong notes; wearing headphones? Tick <b>Headphones</b> for the full sound.</li>
           <li><b>Choose what loops:</b> tap a bar's <b>number</b> to select it; tap again to unselect. The loop runs from the first selected bar to the last. With none selected (or <b>All</b>), the whole manuscript loops. Jam uses the same bars.</li>
           <li><b>Fixes</b> counts what you corrected. Save that log and share it to help Mozart improve.</li>
